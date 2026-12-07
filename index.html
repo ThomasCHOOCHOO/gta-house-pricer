@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA House Pricer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#1537a6;--blue-2:#0f2a85;--blue-ink:#d6defc;--ground:#eef1f6;--panel:#fff;--ink:#12161f;--soft:#4f5a6d;--line:#dfe4ec;--green:#17824a;--green-bg:#e3f4ea;--yellow:#ffd21f;--slate:#5d6880;--sans:Barlow,"Noto Sans TC",system-ui,sans-serif;--sign:"Barlow Condensed","Noto Sans TC",system-ui,sans-serif}
+html:lang(zh-Hant){--sans:"Noto Sans TC",Barlow,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;caret-color:var(--blue);scrollbar-color:#b8c2d6 transparent}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+header :focus-visible,.sh-top :focus-visible{outline-color:var(--yellow)}
+.pad{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--blue);color:#fff}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px 0}
+.brand{font:700 20px/1 var(--sign);letter-spacing:.06em;text-transform:uppercase;color:var(--blue-ink)}
+.lang{display:inline-flex;border:1px solid #5f78d0;border-radius:8px;overflow:hidden}
+.lang button{font:600 15px/1 var(--sans);color:#fff;background:transparent;border:0;min-height:40px;min-width:52px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.headline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding-block:26px 22px}
+h1{font:700 clamp(36px,5.2vw,58px)/1.02 var(--sign);margin:0;letter-spacing:-.005em;text-wrap:balance;max-width:26ch}
+h1 em{font-style:normal;white-space:nowrap;background:var(--yellow);color:var(--ink);padding:0 .16em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.asof{color:var(--blue-ink);font-size:16px;max-width:36ch;text-align:right;margin:0}
+.asof b{color:#fff;font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:600 16px/1 var(--sans);color:var(--blue-ink);background:transparent;border:0;border-radius:10px 10px 0 0;min-height:46px;padding:0 16px;white-space:nowrap;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button:hover{color:#fff;background:var(--blue-2)}
+.tabs button[aria-selected=true]{background:var(--ground);color:var(--ink)}
+.tabs b{font:700 15px/1 var(--sign);background:rgba(255,255,255,.16);border-radius:999px;padding:4px 8px}
+.tabs button[aria-selected=true] b{background:var(--blue);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;padding-block:16px 12px;align-items:center}
+.field{position:relative;flex:1 1 260px;display:flex}
+.field svg{position:absolute;left:12px;top:12px;color:var(--soft)}
+input[type=search],select{font:16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid #c9d1df;border-radius:10px;min-height:46px;padding:0 12px}
+input[type=search]{width:100%;padding-left:40px}
+select{padding-right:32px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234f5a6d' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+input:hover,select:hover{border-color:var(--blue)}
+.chk{display:flex;gap:10px;align-items:center;min-height:46px;padding:0 4px;color:var(--soft);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--soft);font-size:14px;padding-bottom:12px;align-items:center}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.count{margin-left:auto;font-variant-numeric:tabular-nums}
+.mk{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mk.f{background:var(--green)}.mk.h{border:2.5px solid var(--slate);background:#fff}
+.lg-fair{width:2px;height:14px;background:var(--blue);display:inline-block}
+.lg-band{width:26px;height:8px;border-radius:4px;background:#c9d4f7;display:inline-block}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(18,22,31,.06)}
+.thead,.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) 9em 6em 15em;gap:18px;align-items:center;padding:0 20px}
+.thead{color:var(--soft);font-size:14px;padding-block:10px;border-bottom:1px solid var(--line);background:#f7f9fc}
+.thead .r,.num{text-align:right}
+ol{list-style:none;margin:0;padding:0}
+.row{padding-block:13px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+.row:hover{background:#f5f7fd}
+.row[aria-current=true]{background:#eaf0ff}
+.addr{font-weight:600;font-size:17px;line-height:1.25;color:var(--ink);text-decoration:none}
+a.addr{display:inline-flex;gap:5px;align-items:center;color:var(--blue);text-underline-offset:3px}
+a.addr:hover{text-decoration:underline}
+a.addr svg{width:15px;height:15px}
+.new{display:inline-block;margin-left:8px;vertical-align:2px;font:700 13px/1 var(--sign);letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);color:var(--ink);padding:4px 7px;border-radius:3px}
+.go{display:flex;gap:6px;align-items:flex-start;color:var(--ink);font-size:15px;line-height:1.35;margin-top:3px}
+.go svg{width:16px;height:16px;margin-top:2px;color:var(--green)}
+.go b{font-weight:600}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trip div{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.trip b{display:block;font:700 28px/1.1 var(--sign);font-variant-numeric:tabular-nums}
+.trip span{color:var(--soft);font-size:14px}
+.meta{color:var(--soft);font-size:15px;line-height:1.35;margin-top:2px}
+.ruler{position:relative;height:28px}
+.ruler::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--line)}
+.ruler .band{position:absolute;top:11px;height:6px;border-radius:3px;background:#c9d4f7;left:calc(50% - 14% / .6);width:calc(28% / .6)}
+.ruler .fair{position:absolute;left:50%;top:3px;width:2px;height:22px;background:var(--blue);margin-left:-1px}
+.ruler .ask{position:absolute;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.ask.below{background:var(--green);box-shadow:0 0 0 2px #fff}
+.ask.above{background:#fff;border:3px solid var(--slate)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num b{display:block;font:700 26px/1.05 var(--sign)}
+.num span{display:block;color:var(--ink);font-size:15px;font-weight:500}
+.num.c-cut span{color:var(--soft)}
+.rider{font:700 17px/1.1 var(--sign);letter-spacing:.05em;text-transform:uppercase;padding:9px 18px;border-radius:3px;text-align:center;position:relative;white-space:nowrap}
+/* flat bolt holes: the rider is a strip bolted to the sign */
+.rider::before,.rider::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--ground)}
+.rider::before{left:6px}.rider::after{right:6px}
+.rider.good{background:var(--green);color:#fff}
+.rider.warn{background:var(--yellow);color:var(--ink)}
+.rider.over{background:var(--slate);color:#fff}
+html:lang(zh-Hant) .rider{letter-spacing:.02em;font-size:16px}
+.more{display:block;margin:18px auto 0;font:600 16px var(--sans);color:var(--blue);background:var(--panel);border:1px solid #c9d1df;border-radius:10px;min-height:46px;padding:0 22px;cursor:pointer}
+.more:hover{border-color:var(--blue)}
+.empty{padding:48px 20px;text-align:center;color:var(--soft)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+main{padding-bottom:28px}
+.how{border-top:1px solid var(--line);background:var(--panel)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:32px 40px;color:var(--soft)}
+.how h2{grid-column:1/-1;font:700 28px/1.1 var(--sign);color:var(--ink);margin:0}
+.how h3{font:600 17px/1.3 var(--sans);color:var(--ink);margin:0 0 4px}
+.how p{margin:0}
+.scrim{position:fixed;inset:0;background:rgba(10,20,45,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);z-index:10;box-shadow:-12px 0 40px rgba(10,20,45,.18);transform:translateX(104%);transition:transform .32s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}
+body.open .sheet{transform:none}
+body.open .scrim{opacity:1;pointer-events:auto}
+.sh-top{background:var(--blue);color:#fff;padding:16px 20px 18px}
+.sh-bar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:10px;border:1px solid #5f78d0;background:transparent;color:#fff;font:600 15px var(--sans);cursor:pointer;padding:0 10px}
+.iconbtn:hover{background:var(--blue-2)}
+.iconbtn:disabled{opacity:.4;cursor:default}
+.sh-top h2{font:700 34px/1.02 var(--sign);margin:0}
+.sh-top .meta{color:var(--blue-ink)}
+.sh-rider{margin-top:14px;display:inline-block;font-size:19px;padding:10px 22px}
+.sh-rider::before,.sh-rider::after{background:var(--blue)}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.share button{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #c9d1df;background:var(--panel);color:var(--blue);font:600 16px var(--sans);cursor:pointer}
+.share button:hover{border-color:var(--blue)}
+.share textarea{width:100%;font:15px/1.4 var(--sans);border:1px solid #c9d1df;border-radius:10px;padding:10px;resize:none}
+.sh-body{overflow-y:auto;padding:20px;display:grid;gap:22px;overscroll-behavior:contain}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs div{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.figs b{display:block;font:700 28px/1.1 var(--sign);font-variant-numeric:tabular-nums}
+.figs span{color:var(--soft);font-size:14px}
+.big-ruler{position:relative;height:64px;margin-top:4px}
+.big-ruler .track{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--line)}
+.big-ruler .band{position:absolute;top:26px;height:10px;border-radius:5px;background:#c9d4f7}
+.big-ruler .fair{position:absolute;top:18px;width:2px;height:26px;background:var(--blue);margin-left:-1px}
+.big-ruler .ask{position:absolute;top:22px;width:18px;height:18px;margin-left:-9px;border-radius:50%}
+.big-ruler .lbl{position:absolute;font-size:13px;color:var(--soft);white-space:nowrap;transform:translateX(-50%)}
+.cutbar{height:10px;background:#eef1f6;border-radius:5px;overflow:hidden;margin-top:6px}
+.cutbar i{display:block;height:100%;background:var(--slate);border-radius:5px}
+.note{background:#fff8d6;border:1px solid #f0d76a;border-radius:10px;padding:10px 14px;font-size:15px}
+.facts{color:var(--soft)}.facts b{color:var(--ink);font-weight:600}
+h3.sec{font:700 20px/1.1 var(--sign);margin:0 0 8px;letter-spacing:.01em}
+.comps{width:100%;border-collapse:collapse;font-size:15px}
+.comps th{text-align:left;font-weight:500;color:var(--soft);font-size:13px;padding:6px 6px;border-bottom:1px solid var(--line)}
+.comps td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.comps .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ext{display:inline-flex;gap:6px;align-items:center;color:var(--blue);font-weight:600;text-underline-offset:3px}
+@media(max-width:1000px){.thead,.row{grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 8em 14.5em}.c-cut{display:none}}
+@media(max-width:860px){.how .wrap{grid-template-columns:minmax(0,1fr)}.headline{grid-template-columns:minmax(0,1fr)}.asof{text-align:left}}
+@media(max-width:640px){
+ .thead{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px 14px}
+ .row .ruler{grid-column:1/-1;grid-row:3}
+ .row .rider{grid-column:1/-1;grid-row:2;justify-self:start;font-size:15px;padding:6px 16px}
+ .row .num{grid-column:2;grid-row:1}
+ .board{border-radius:12px}
+ .count{margin-left:0;width:100%}
+ .sh-top h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){.sheet,.scrim,.row{transition:none}.sh-rider{animation:none!important}}
+@keyframes hang{0%{transform:translateY(-14px) rotate(-3deg);opacity:0}60%{transform:translateY(2px) rotate(1deg);opacity:1}100%{transform:none}}
+body.open .sh-rider{animation:hang .5s cubic-bezier(.16,1,.3,1) .12s both;transform-origin:20% 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+ <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M9 13h.01M15 13h.01"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap pad">
+  <div class="mast"><span class="brand" data-t="brand">GTA House Pricer</span>
+   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh-Hant" aria-pressed="false">繁</button></div></div>
+  <div class="headline"><h1 id="h1">Loading houses…</h1><p class="asof" id="asof"></p></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="City"></div>
+ </div>
+</header>
+
+<main class="wrap pad">
+ <form class="ctl" id="ctl" autocomplete="off">
+  <label class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" data-tp="search" placeholder="Search address or area" aria-label="Search address or area"></label>
+  <select id="price" aria-label="Asking price"></select>
+  <select id="sort" aria-label="Sort"></select>
+  <label class="chk"><input type="checkbox" id="ok" checked><span data-t="basement">Finished basement + separate entrance</span></label>
+ </form>
+ <div class="legend"><span><i class="lg-fair"></i><span data-t="lgFair">Fair price</span></span><span><i class="lg-band"></i><span data-t="lgBand">Likely selling range</span></span><span><i class="mk f"></i><span data-t="lgBelow">Asking below fair price</span></span><span><i class="mk h"></i><span data-t="lgAbove">Asking above fair price</span></span><span class="count" id="count"></span></div>
+ <div class="board">
+  <div class="thead" aria-hidden="true"><span data-t="colHouse">House</span><span data-t="colRuler">Asking vs fair price</span><span class="r" data-t="colPrice">Asking / fair</span><span class="r c-cut" data-t="colCut">Cut chance</span><span data-t="colVerdict">Verdict</span></div>
+  <ol id="list"></ol>
+ </div>
+ <button type="button" class="more" id="more" hidden></button>
+</main>
+
+<section class="how">
+ <div class="wrap pad">
+  <h2 data-t="howTitle">How to read this</h2>
+  <div><h3 data-t="h1t">Fair price</h3><p data-t="h1p"></p></div>
+  <div><h3 data-t="h2t">The verdict strip</h3><p data-t="h2p"></p></div>
+  <div><h3 data-t="h3t">Chance of a price cut</h3><p data-t="h3p"></p></div>
+ </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sh-title" tabindex="-1"></aside>
+
+<script>
+{
+const T = {
+ en: {brand:"GTA House Pricer", loading:"Loading houses…",
+  head:(n,t)=>`<em>${n} of ${t}</em> houses are asking less than our fair price.`,
+  asof:(k,d)=>`<b>${k}</b> of them by more than 13%, our usual margin of error. Asking prices as of ${d}; a house may have sold since.`, all:"All", search:"Search address or area",
+  prices:[["800000-1500000","$800K to $1.5M"],["0-99999999","Any price"],["0-1000000","Under $1M"],["1000000-1250000","$1M to $1.25M"],["1250000-1500000","$1.25M to $1.5M"]],
+  sorts:[["value","Best bargains first"],["cut","Most likely to cut"],["low","Lowest price"],["dom","Longest on market"],["go","Quickest to Union"]],
+  basement:"Finished basement + separate entrance", lgFair:"Fair price", lgBand:"Likely selling range", lgBelow:"Asking below fair price", lgAbove:"Asking above fair price",
+  count:(a,b)=>`${a} of ${b} houses`, colHouse:"House", colRuler:"Asking vs fair price", colPrice:"Asking / fair", colCut:"Cut chance", colVerdict:"Verdict",
+  below:p=>`${p}% below fair`, above:p=>`${p}% above fair`, comps:"Check nearby sales", belowChk:p=>`${p}% below · check sales`, likely:p=>`Likely to cut · ${p}%`, fairEq:"At fair price",
+  isNew:"New", fair:"fair", bed:"bed", bath:"bath", cut:"cut chance", more:n=>`Show ${n} more`,
+  emptyT:"No houses match", emptyP:"Try a wider price range, another city, or clear the search.", errT:"Couldn't load the houses", errP:"Reload the page to try again.",
+  howTitle:"How to read this", h1t:"Fair price", h1p:"Our estimate of what the house would sell for today. It blends HouseSigma's estimate with what the nearest houses actually sold for. It is off by about 13% on average, so the blue band shows a ±14% range.",
+  h2t:"The verdict strip", h2p:"Click an address to open the HouseSigma listing; click anywhere else on the row for details. Green means asking below fair price. Yellow means look closer: either our price and HouseSigma's disagree by more than 15%, or the seller is likely to cut. Grey means asking above fair price.",
+  h3t:"Chance of a price cut", h3p:"How likely the seller is to lower the price before it sells. It ranks houses well but is a guide, not a promise.",
+  asking:"Asking", fairP:"Fair price", range:"Likely selling range", hs:"HouseSigma estimate", noHs:"No HouseSigma estimate: fair price comes from nearby sales only.",
+  disagree:(p,dir)=>`Our fair price is ${p}% ${dir} HouseSigma's. Something nearby sales can't see, like a busy road, the condition, or the lot, may explain it. Check the sales below.`, aboveW:"above", belowW:"below",
+  sqft:"sq ft", lot:"lot", dom:"days on market", noBase:"Basement does not meet our filter", nearby:"Nearest sales since 2024",
+  cAddr:"Address", cAway:"Away", cSold:"Sold", cBeds:"Beds", cPrice:"Price", noComps:"No nearby sales on file.", open:"Open on HouseSigma",
+  copy:"Copy details to send", copied:"Copied. Paste it into a message.", copyFail:"Select the text below and copy it.", shareTxt:(a,m,ask,fv,mls)=>`${a}, ${m}. Asking ${ask}, our fair price ${fv}.${mls ? " MLS " + mls + "." : ""}`,
+  stn:(s,k)=>k==="sub"?`${s} subway`:`${s} GO`, goRow:(s,d,r)=>`<b>${s}</b> · ${d} min drive · ${r} min to Union`, goTitle:"Getting to Union by 7:30am", goDrive:s=>`Drive to ${s}`, goRide:"Train to Union", goTotal:"Door to Union, with 5 min to park", goEst:"Drive time is an estimate from distance. Train time is a typical rush-hour schedule. We pick the nearest GO station unless a subway station is more than 5 min closer.", goGoogle:"Drive time from Google Maps in weekday rush-hour traffic. Train time is a typical rush-hour schedule; check the GO timetable.", min:"min",
+  prev:"Previous house", next:"Next house", close:"Close", of:(i,n)=>`${i} of ${n}`},
+ "zh-Hant": {brand:"大多市樓價評估", loading:"正在載入…",
+  head:(n,t)=>`${t} 間房屋之中，<em>${n} 間</em>叫價低於合理價。`,
+  asof:(k,d)=>`其中 <b>${k} 間</b>低於超過 13%，即我們的一般誤差。叫價資料截至 ${d}，部分房屋可能已售出。`, all:"全部", search:"搜尋地址或社區",
+  prices:[["800000-1500000","80萬至150萬"],["0-99999999","任何價錢"],["0-1000000","100萬以下"],["1000000-1250000","100萬至125萬"],["1250000-1500000","125萬至150萬"]],
+  sorts:[["value","最抵優先"],["cut","最可能減價"],["low","叫價最低"],["dom","放盤最久"],["go","最快到 Union"]],
+  basement:"已裝修地庫連獨立入口", lgFair:"合理價", lgBand:"可能成交範圍", lgBelow:"叫價低於合理價", lgAbove:"叫價高於合理價",
+  count:(a,b)=>`${b} 間中的 ${a} 間`, colHouse:"房屋", colRuler:"叫價對比合理價", colPrice:"叫價 / 合理價", colCut:"減價機會", colVerdict:"評估",
+  below:p=>`低於合理價 ${p}%`, above:p=>`高於合理價 ${p}%`, comps:"請核對附近成交", belowChk:p=>`低於 ${p}% · 請核對`, likely:p=>`很可能減價 · ${p}%`, fairEq:"接近合理價",
+  isNew:"新盤", fair:"合理價", bed:"房", bath:"浴室", cut:"減價機會", more:n=>`顯示多 ${n} 間`,
+  emptyT:"沒有符合的房屋", emptyP:"試試放寬價錢範圍、選擇其他城市，或清除搜尋。", errT:"未能載入房屋資料", errP:"請重新載入頁面。",
+  howTitle:"如何閱讀", h1t:"合理價", h1p:"我們估計這間屋今天的成交價，結合 HouseSigma 的估價和附近房屋的實際成交價。平均誤差約 13%，所以藍色範圍顯示上下 14%。",
+  h2t:"評估標籤", h2p:"按地址開啟 HouseSigma 盤源；按該行其他位置查看詳情。綠色代表叫價低於合理價。黃色代表要再留意：我們的估價和 HouseSigma 相差超過 15%，或者賣家很可能減價。灰色代表叫價高於合理價。",
+  h3t:"減價機會", h3p:"賣家在售出前減價的可能性。排序參考價值高，但只供參考，並非保證。",
+  asking:"叫價", fairP:"合理價", range:"可能成交範圍", hs:"HouseSigma 估價", noHs:"沒有 HouseSigma 估價，合理價只根據附近成交計算。",
+  disagree:(p,dir)=>`我們的合理價比 HouseSigma ${dir} ${p}%。可能有附近成交看不到的因素，例如大路、屋況或地段形狀。請參考下面的成交紀錄。`, aboveW:"高", belowW:"低",
+  sqft:"平方呎", lot:"地段", dom:"放盤日數", noBase:"地庫不符合我們的條件", nearby:"2024 年以來附近成交",
+  cAddr:"地址", cAway:"距離", cSold:"成交日期", cBeds:"房", cPrice:"成交價", noComps:"沒有附近成交紀錄。", open:"在 HouseSigma 查看",
+  copy:"複製資料傳送", copied:"已複製，可貼到訊息。", copyFail:"請選取下面的文字再複製。", shareTxt:(a,m,ask,fv,mls)=>`${a}，${m}。叫價 ${ask}，我們的合理價 ${fv}。${mls ? "MLS " + mls + "。" : ""}`,
+  stn:(s,k)=>k==="sub"?`${s} 地鐵站`:`${s} GO 站`, goRow:(s,d,r)=>`<b>${s}</b> · 車程 ${d} 分鐘 · 乘車 ${r} 分鐘到 Union`, goTitle:"早上 7:30 前到 Union 站", goDrive:s=>`開車到 ${s}`, goRide:"乘車到 Union", goTotal:"出門到 Union（包括 5 分鐘泊車）", goEst:"車程是按距離估算。乘車時間是一般繁忙時間班次。我們選最近的 GO 站，除非地鐵站近超過 5 分鐘車程。", goGoogle:"車程來自 Google 地圖平日繁忙時間路況。火車時間是一般繁忙時間班次，請查看 GO 時間表。", min:"分鐘",
+  prev:"上一間", next:"下一間", close:"關閉", of:(i,n)=>`第 ${i} / ${n} 間`}
+};
+const CITY = {"Toronto":"多倫多","Scarborough":"士嘉堡","Etobicoke":"怡陶碧谷","North York":"北約克","Mississauga":"密西沙加","Markham":"萬錦","Vaughan":"旺市"};
+const $ = id => document.getElementById(id);
+// Shared site: data is encrypted; the key rides in the link after "#k=" and never reaches the server.
+const HP = () => new URLSearchParams(location.hash.slice(1));
+const KEY = HP().get("k");
+const hashId = () => KEY ? (HP().get("h") || "") : location.hash.slice(1);
+const setHash = id => { const h = KEY ? "#k=" + KEY + (id ? "&h=" + id : "") : (id ? "#" + id : "");
+  if (location.hash !== h) history.replaceState(null, "", location.pathname + location.search + h); };
+async function loadData() {
+  if (!KEY) { const r = await fetch("listings.json"); if (!r.ok) throw new Error(r.status); return r.json(); }
+  const r = await fetch("listings.enc", { cache: "no-store" }); if (!r.ok) throw new Error(r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const raw = Uint8Array.from(atob(KEY.replace(/-/g, "+").replace(/_/g, "/")), ch => ch.charCodeAt(0));
+  const k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, k, buf.slice(12));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-CA");
+const short = v => v >= 999500 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + Math.round(v / 1e3) + "K";
+const title = s => String(s || "").toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(\d+)([a-z])\b/g, (m, n, l) => n + l.toUpperCase());
+const day = d => { try { return new Intl.DateTimeFormat(lang === "en" ? "en-CA" : "zh-Hant", { dateStyle: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); } catch (e) { return d; } };
+let NEWSINCE = "";
+let lang = "en", ALL = [], rows = [], city = "", shown = 40, cur = null;
+try { lang = localStorage.getItem("pricer-lang") || "en"; } catch (e) {}
+if (!T[lang]) lang = "en";
+const t = () => T[lang];
+const cityName = m => lang === "en" ? m : (CITY[m] || m);
+const disagree = h => h.est && Math.abs(h.fv / h.est - 1) > 0.15;
+function verdict(h) {
+  const r = h.ask / h.fv, p = Math.round(Math.abs(1 - r) * 100);
+  if (disagree(h)) return ["warn", r < 0.995 ? t().belowChk(p) : t().comps];
+  if (r < 0.995) return ["good", t().below(p)];
+  if ((h.cut ?? 0) >= 0.6) return ["warn", t().likely(Math.round(h.cut * 100))];
+  if (r <= 1.005) return ["over", t().fairEq];
+  return ["over", t().above(p)];
+}
+// Ruler maps ask/fair 0.7..1.3 onto 0..100%, fair price fixed at the centre line.
+const pos = r => Math.max(2, Math.min(98, (r - 0.7) / 0.6 * 100));
+
+function base() {
+  const [pl, ph] = $("price").value.split("-").map(Number);
+  return ALL.filter(h => h.ask >= pl && h.ask <= ph && (!$("ok").checked || h.ok));
+}
+function renderTabs(pool) {
+  const counts = {}; for (const h of pool) counts[h.m] = (counts[h.m] || 0) + 1;
+  const cities = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  if (city && !counts[city]) city = "";
+  $("tabs").innerHTML = [["", t().all, pool.length], ...cities.map(c => [c, cityName(c), counts[c]])].map(([v, l, n]) =>
+    `<button type="button" role="tab" data-city="${esc(v)}" aria-selected="${v === city}">${esc(l)}<b>${n}</b></button>`).join("");
+}
+function render() {
+  const pool = base(); renderTabs(pool);
+  const q = $("q").value.trim().toLowerCase();
+  rows = pool.filter(h => (!city || h.m === city) && (!q || (h.a + " " + (h.c || "") + " " + h.m + " " + (CITY[h.m] || "")).toLowerCase().includes(q)));
+  const key = { value: h => h.ask / h.fv, cut: h => -(h.cut ?? 0), low: h => h.ask, dom: h => -(h.dom ?? 0), go: h => h.go ? h.go.d + h.go.r : 999 }[$("sort").value];
+  rows.sort((a, b) => key(a) - key(b));
+  $("count").textContent = t().count(rows.length, ALL.length);
+  if (!rows.length) { $("list").innerHTML = `<li class="empty"><b>${esc(t().emptyT)}</b>${esc(t().emptyP)}</li>`; $("more").hidden = true; return; }
+  $("list").innerHTML = rows.slice(0, shown).map(h => {
+    const r = h.ask / h.fv, [cls, txt] = verdict(h);
+    return `<li class="row" tabindex="0" data-id="${esc(h.id)}"${cur === h.id ? ' aria-current="true"' : ""}>
+     <div>${h.url ? `<a class="addr" href="${esc(h.url)}" target="_blank" rel="noopener" title="${esc(t().open)}">${esc(title(h.a))}<svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>` : `<div class="addr">${esc(title(h.a))}</div>`}${h.fs && h.fs >= NEWSINCE ? `<span class="new">${esc(t().isNew)}</span>` : ""}<div class="meta">${esc(cityName(h.m))}${h.c ? " · " + esc(h.c) : ""} · ${esc(h.beds ?? "?")}&nbsp;${esc(t().bed)} · ${esc(h.baths ?? "?")}&nbsp;${esc(t().bath)}</div>${h.go ? `<div class="go"><svg class="i"><use href="#i-train"/></svg><span>${t().goRow(esc(t().stn(h.go.s, h.go.k)), h.go.d, h.go.r)}</span></div>` : ""}</div>
+     <div class="ruler" role="img" aria-label="${esc(t().asking)} ${esc(money(h.ask))}, ${esc(t().fairP)} ${esc(money(h.fv))}"><span class="band"></span><span class="fair"></span><span class="ask ${r < 1 ? "below" : "above"}" style="left:${pos(r)}%"></span></div>
+     <div class="num"><b>${esc(short(h.ask))}</b><span>${esc(t().fair)} ${esc(short(h.fv))}</span></div>
+     <div class="num c-cut"><b>${Math.round((h.cut ?? 0) * 100)}%</b><span>${esc(t().cut)}</span></div>
+     <div class="rider ${cls}">${esc(txt)}</div></li>`;
+  }).join("");
+  $("more").hidden = rows.length <= shown;
+  $("more").textContent = t().more(Math.min(40, rows.length - shown));
+}
+
+function openHouse(id, focus) {
+  const list = rows.length ? rows : ALL;
+  let i = list.findIndex(x => x.id === id), h = list[i];
+  if (!h) { h = ALL.find(x => x.id === id); i = -1; }
+  if (!h) return;
+  cur = h.id;
+  const r = h.ask / h.fv, [cls, txt] = verdict(h), L = t();
+  const lo = 0.6, hi = 1.4, x = v => Math.max(1, Math.min(99, (v / h.fv - lo) / (hi - lo) * 100));
+  const comps = h.comps.map(c => `<tr><td>${esc(title(c.a))}<div class="meta">${esc(c.sq || "")}</div></td><td class="n">${esc(c.km)} km</td><td class="n">${esc(c.d)}</td><td class="n">${esc(c.b)}</td><td class="n">${esc(money(c.p))}</td></tr>`).join("");
+  $("sheet").innerHTML = `<div class="sh-top">
+    <div class="sh-bar"><div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="iconbtn" id="prev" aria-label="${esc(L.prev)}" ${i <= 0 ? "disabled" : ""}><svg class="i"><use href="#i-up"/></svg></button>
+      <button type="button" class="iconbtn" id="next" aria-label="${esc(L.next)}" ${i < 0 || i >= list.length - 1 ? "disabled" : ""}><svg class="i"><use href="#i-down"/></svg></button>
+      ${i >= 0 ? `<span class="meta" style="color:var(--blue-ink)">${esc(L.of(i + 1, list.length))}</span>` : ""}</div>
+      <button type="button" class="iconbtn" id="close" aria-label="${esc(L.close)}"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <h2 id="sh-title">${esc(title(h.a))}</h2>
+    <div class="meta">${esc(cityName(h.m))}${h.c ? " · " + esc(h.c) : ""}${h.mls ? " · MLS " + esc(h.mls) : ""}</div>
+    <div class="rider sh-rider ${cls}">${esc(txt)}</div></div>
+   <div class="sh-body">
+    <div class="figs"><div><b>${esc(money(h.ask))}</b><span>${esc(L.asking)}</span></div><div><b>${esc(money(h.fv))}</b><span>${esc(L.fairP)}</span></div></div>
+    <div><div class="facts">${esc(L.range)} <b>${esc(money(h.lo))}</b> – <b>${esc(money(h.hi))}</b></div>
+     <div class="big-ruler" role="img" aria-label="${esc(L.asking)} ${esc(money(h.ask))}, ${esc(L.range)} ${esc(money(h.lo))} – ${esc(money(h.hi))}">
+      <span class="track"></span><span class="band" style="left:${x(h.lo)}%;width:${x(h.hi) - x(h.lo)}%"></span><span class="fair" style="left:50%"></span>
+      <span class="ask ${r < 1 ? "below" : "above"}" style="left:${x(h.ask)}%"></span>
+      <span class="lbl" style="left:50%;top:0">${esc(L.fairP)}</span><span class="lbl" style="left:${x(h.ask)}%;top:46px">${esc(L.asking)}</span></div></div>
+    <div><div class="facts">${esc(L.cut)} <b>${Math.round((h.cut ?? 0) * 100)}%</b>${h.est ? ` · ${esc(L.hs)} <b>${esc(money(h.est))}</b>` : ""}</div><div class="cutbar"><i style="width:${(h.cut ?? 0) * 100}%"></i></div>
+     ${h.est ? "" : `<p class="facts" style="margin:8px 0 0">${esc(L.noHs)}</p>`}</div>
+    ${disagree(h) ? `<p class="note" style="margin:0">${esc(L.disagree(Math.round(Math.abs(h.fv / h.est - 1) * 100), h.fv > h.est ? L.aboveW : L.belowW))}</p>` : ""}
+    ${h.go ? `<div><h3 class="sec">${esc(L.goTitle)}</h3><div class="trip"><div><b>${h.go.d} ${esc(L.min)}</b><span>${esc(L.goDrive(L.stn(h.go.s, h.go.k)))}</span></div><div><b>${h.go.r} ${esc(L.min)}</b><span>${esc(L.goRide)}</span></div><div><b>${h.go.d + h.go.r + 5} ${esc(L.min)}</b><span>${esc(L.goTotal)}</span></div></div><p class="facts" style="margin:8px 0 0;font-size:14px">${esc(h.go.g ? L.goGoogle : L.goEst)}</p></div>` : ""}
+    <p class="facts" style="margin:0"><b>${esc(h.beds ?? "?")}</b> ${esc(L.bed)} · <b>${esc(h.baths ?? "?")}</b> ${esc(L.bath)} · <b>${esc(h.sq || "–")}</b> ${esc(L.sqft)}${h.lot ? ` · ${esc(L.lot)} <b>${esc(h.lot)}</b>` : ""}${h.dom != null ? ` · <b>${esc(h.dom)}</b> ${esc(L.dom)}` : ""}${h.ok ? "" : ` · ${esc(L.noBase)}`}</p>
+    <div><h3 class="sec">${esc(L.nearby)}</h3>${comps ? `<div style="overflow-x:auto"><table class="comps"><thead><tr><th>${esc(L.cAddr)}</th><th class="n">${esc(L.cAway)}</th><th class="n">${esc(L.cSold)}</th><th class="n">${esc(L.cBeds)}</th><th class="n">${esc(L.cPrice)}</th></tr></thead><tbody>${comps}</tbody></table></div>` : `<p class="facts">${esc(L.noComps)}</p>`}</div>
+    <div class="share"><button type="button" id="copy"><svg class="i"><use href="#i-copy"/></svg>${esc(L.copy)}</button><span class="facts" id="copymsg" role="status"></span></div>
+    ${h.url ? `<a class="ext" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(L.open)}<svg class="i"><use href="#i-ext"/></svg></a>` : ""}
+   </div>`;
+  $("copy").onclick = () => {
+    const txt = L.shareTxt(title(h.a), cityName(h.m), money(h.ask), money(h.fv), h.mls) + (h.url ? " " + h.url : "") + (KEY ? " " + location.href : "");
+    const fail = () => { $("copymsg").textContent = L.copyFail; const ta = document.createElement("textarea"); ta.readOnly = true; ta.rows = 3; ta.value = txt; $("copymsg").after(ta); ta.select(); $("copy").disabled = true; };
+    navigator.clipboard?.writeText(txt).then(() => { $("copymsg").textContent = L.copied; }, fail) ?? fail();
+  };
+  $("close").onclick = closeHouse;
+  $("prev").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
+  document.body.classList.add("open");
+  for (const li of document.querySelectorAll(".row")) li.toggleAttribute("aria-current", li.dataset.id === cur);
+  setHash(h.id);
+  if (focus) $("sheet").focus({ preventScroll: true });
+}
+function step(d) {
+  const i = rows.findIndex(x => x.id === cur), n = rows[i + d];
+  if (!n) return;
+  if (rows.indexOf(n) >= shown) { shown = rows.indexOf(n) + 1; render(); }
+  openHouse(n.id);
+  document.querySelector(`.row[data-id="${CSS.escape(n.id)}"]`)?.scrollIntoView({ block: "nearest" });
+}
+function closeHouse() {
+  const was = cur; cur = null;
+  document.body.classList.remove("open");
+  for (const li of document.querySelectorAll(".row[aria-current]")) li.removeAttribute("aria-current");
+  setHash("");
+  document.querySelector(`.row[data-id="${CSS.escape(was || "")}"]`)?.focus({ preventScroll: true });
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
+  for (const el of document.querySelectorAll("[data-t]")) { const v = t()[el.dataset.t]; if (typeof v === "string") el.textContent = v; }
+  $("q").placeholder = t().search; $("q").setAttribute("aria-label", t().search);
+  const pv = $("price").value || "800000-1500000", sv = $("sort").value || "value";
+  $("price").innerHTML = t().prices.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join(""); $("price").value = pv;
+  $("sort").innerHTML = t().sorts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join(""); $("sort").value = sv;
+  if (ALL.length) {
+    const pool = ALL.filter(h => h.ok && h.ask >= 800000 && h.ask <= 1500000);
+    $("h1").innerHTML = t().head(pool.filter(h => h.ask < h.fv).length, pool.length);
+    const days = {}; for (const h of ALL) if (h.seen) days[h.seen] = (days[h.seen] || 0) + 1;
+    $("asof").innerHTML = t().asof(pool.filter(h => h.ask < h.fv * 0.87).length, esc(day(Object.keys(days).sort((a, b) => days[b] - days[a])[0] || "")));
+    render();
+    if (cur) openHouse(cur);
+  } else $("h1").textContent = t().loading;
+}
+
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  lang = b.dataset.lang; try { localStorage.setItem("pricer-lang", lang); } catch (err) {}
+  applyLang();
+});
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; city = b.dataset.city; shown = 40; render(); });
+$("ctl").addEventListener("submit", e => e.preventDefault());
+for (const id of ["q", "price", "sort", "ok"]) $(id).addEventListener("input", () => { shown = 40; render(); });
+$("more").addEventListener("click", () => { shown += 40; render(); });
+$("list").addEventListener("click", e => { if (e.target.closest("a")) return; const li = e.target.closest(".row"); if (li) openHouse(li.dataset.id, true); });
+$("list").addEventListener("keydown", e => { if (e.target.closest("a")) return; const li = e.target.closest(".row"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openHouse(li.dataset.id, true); } });
+$("scrim").addEventListener("click", closeHouse);
+document.addEventListener("keydown", e => {
+  if (!document.body.classList.contains("open") || e.target.matches("input,select")) return;
+  if (e.key === "Escape") closeHouse();
+  else if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); step(-1); }
+});
+let sx = null, sy = 0;
+$("sheet").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+$("sheet").addEventListener("touchend", e => {
+  if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && !e.target.closest("table")) step(dx < 0 ? 1 : -1);
+});
+addEventListener("hashchange", () => { const id = hashId(); if (id && id !== cur) openHouse(id); });
+
+applyLang();
+loadData().then(data => {
+  ALL = data;
+  // "New" = first seen in the last refresh cycle (3 days before the newest first-seen date)
+  const last = ALL.reduce((m, h) => h.fs > m ? h.fs : m, "");
+  if (last) { const d = new Date(last + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - 3); NEWSINCE = d.toISOString().slice(0, 10); if (ALL.every(h => h.fs >= NEWSINCE)) NEWSINCE = "9999"; }
+  applyLang();
+  const id = hashId(); if (id) openHouse(id);
+}).catch(() => { $("h1").textContent = t().errT; $("list").innerHTML = `<li class="empty"><b>${esc(t().errT)}</b>${esc(t().errP)}</li>`; });
+}
+</script>
+</body>
+</html>
