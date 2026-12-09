@@ -219,7 +219,7 @@ const T = {
   below:p=>`${p}% below fair`, above:p=>`${p}% above fair`, comps:"Check nearby sales", belowChk:p=>`${p}% below · check sales`, likely:p=>`Likely to cut · ${p}%`, fairEq:"At fair price",
   isNew:"New", fair:"fair", bed:"bed", bath:"bath", cut:"cut chance", more:n=>`Show ${n} more`,
   emptyT:"No houses match", emptyP:"Try a wider price range, another city, or clear the search.", errT:"Couldn't load the houses", errP:"Reload the page to try again.",
-  howTitle:"How to read this", h1t:"Fair price", h1p:"Our estimate of what the house would sell for today. It blends HouseSigma's estimate with what the nearest houses actually sold for. It is off by about 13% on average, so the blue band shows a ±14% range.",
+  howTitle:"How to read this", h1t:"Fair price", h1p:"Our estimate of what the house would sell for today. It blends HouseSigma's estimate with what the nearest houses actually sold for. It is off by about 13% on average. The blue band is where 8 in 10 similar houses sold: narrow when nearby sales agree, wide when they don't.",
   h2t:"The verdict strip", h2p:"Click an address to open the HouseSigma listing; click anywhere else on the row for details. Green means asking below fair price. Yellow means look closer: either our price and HouseSigma's disagree by more than 15%, or the seller is likely to cut. Grey means asking above fair price.",
   h3t:"Chance of a price cut", h3p:"How likely the seller is to lower the price before it sells. It ranks houses well but is a guide, not a promise.",
   asking:"Asking", fairP:"Fair price", range:"Likely selling range", hs:"HouseSigma estimate", noHs:"No HouseSigma estimate: fair price comes from nearby sales only.",
@@ -239,7 +239,7 @@ const T = {
   below:p=>`低於合理價 ${p}%`, above:p=>`高於合理價 ${p}%`, comps:"請核對附近成交", belowChk:p=>`低於 ${p}% · 請核對`, likely:p=>`很可能減價 · ${p}%`, fairEq:"接近合理價",
   isNew:"新盤", fair:"合理價", bed:"房", bath:"浴室", cut:"減價機會", more:n=>`顯示多 ${n} 間`,
   emptyT:"沒有符合的房屋", emptyP:"試試放寬價錢範圍、選擇其他城市，或清除搜尋。", errT:"未能載入房屋資料", errP:"請重新載入頁面。",
-  howTitle:"如何閱讀", h1t:"合理價", h1p:"我們估計這間屋今天的成交價，結合 HouseSigma 的估價和附近房屋的實際成交價。平均誤差約 13%，所以藍色範圍顯示上下 14%。",
+  howTitle:"如何閱讀", h1t:"合理價", h1p:"我們估計這間屋今天的成交價，結合 HouseSigma 的估價和附近房屋的實際成交價。平均誤差約 13%。藍色範圍是十間類似房屋中八間的成交範圍：附近成交價接近時較窄，差異大時較闊。",
   h2t:"評估標籤", h2p:"按地址開啟 HouseSigma 盤源；按該行其他位置查看詳情。綠色代表叫價低於合理價。黃色代表要再留意：我們的估價和 HouseSigma 相差超過 15%，或者賣家很可能減價。灰色代表叫價高於合理價。",
   h3t:"減價機會", h3p:"賣家在售出前減價的可能性。排序參考價值高，但只供參考，並非保證。",
   asking:"叫價", fairP:"合理價", range:"可能成交範圍", hs:"HouseSigma 估價", noHs:"沒有 HouseSigma 估價，合理價只根據附近成交計算。",
@@ -313,7 +313,7 @@ function render() {
     const r = h.ask / h.fv, [cls, txt] = verdict(h);
     return `<li class="row" tabindex="0" data-id="${esc(h.id)}"${cur === h.id ? ' aria-current="true"' : ""}>
      <div>${h.url ? `<a class="addr" href="${esc(h.url)}" target="_blank" rel="noopener" title="${esc(t().open)}">${esc(title(h.a))}<svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>` : `<div class="addr">${esc(title(h.a))}</div>`}${h.fs && h.fs >= NEWSINCE ? `<span class="new">${esc(t().isNew)}</span>` : ""}<div class="meta">${esc(cityName(h.m))}${h.c ? " · " + esc(h.c) : ""} · ${esc(h.beds ?? "?")}&nbsp;${esc(t().bed)} · ${esc(h.baths ?? "?")}&nbsp;${esc(t().bath)}</div>${h.go ? `<div class="go"><svg class="i"><use href="#i-train"/></svg><span>${t().goRow(esc(t().stn(h.go.s, h.go.k)), h.go.d, h.go.r)}</span></div>` : ""}</div>
-     <div class="ruler" role="img" aria-label="${esc(t().asking)} ${esc(money(h.ask))}, ${esc(t().fairP)} ${esc(money(h.fv))}"><span class="band"></span><span class="fair"></span><span class="ask ${r < 1 ? "below" : "above"}" style="left:${pos(r)}%"></span></div>
+     <div class="ruler" role="img" aria-label="${esc(t().asking)} ${esc(money(h.ask))}, ${esc(t().fairP)} ${esc(money(h.fv))}"><span class="band" style="left:${pos(h.lo / h.fv)}%;width:${pos(h.hi / h.fv) - pos(h.lo / h.fv)}%"></span><span class="fair"></span><span class="ask ${r < 1 ? "below" : "above"}" style="left:${pos(r)}%"></span></div>
      <div class="num"><b>${esc(short(h.ask))}</b><span>${esc(t().fair)} ${esc(short(h.fv))}</span></div>
      <div class="num c-cut"><b>${Math.round((h.cut ?? 0) * 100)}%</b><span>${esc(t().cut)}</span></div>
      <div class="rider ${cls}">${esc(txt)}</div></li>`;
