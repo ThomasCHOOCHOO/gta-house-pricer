@@ -133,6 +133,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .big-ruler .fair{position:absolute;top:18px;width:2px;height:26px;background:var(--blue);margin-left:-1px}
 .big-ruler .ask{position:absolute;top:22px;width:18px;height:18px;margin-left:-9px;border-radius:50%}
 .big-ruler .lbl{position:absolute;font-size:13px;color:var(--soft);white-space:nowrap;transform:translateX(-50%)}
+.stars{color:var(--slate);letter-spacing:1px;white-space:nowrap}
 .cutbar{height:10px;background:#eef1f6;border-radius:5px;overflow:hidden;margin-top:6px}
 .cutbar i{display:block;height:100%;background:var(--slate);border-radius:5px}
 .note{background:#fff8d6;border:1px solid #f0d76a;border-radius:10px;padding:10px 14px;font-size:15px}
@@ -214,11 +215,11 @@ const T = {
   head:(n,t)=>`<em>${n} of ${t}</em> houses are asking less than our fair price.`,
   asof:(k,d)=>`<b>${k}</b> of them by more than 10%, about our usual margin of error. Asking prices as of ${d}; a house may have sold since.`, all:"All", search:"Search address or area",
   prices:[["800000-1500000","$800K to $1.5M"],["0-99999999","Any price"],["0-1000000","Under $1M"],["1000000-1250000","$1M to $1.25M"],["1250000-1500000","$1.25M to $1.5M"]],
-  sorts:[["value","Best bargains first"],["cut","Most likely to cut"],["low","Lowest price"],["dom","Longest on market"],["go","Quickest to Union"]],
+  sorts:[["value","Best bargains first"],["cut","Most likely to cut"],["low","Lowest price"],["dom","Longest on market"],["go","Quickest to Union"],["photo","Nicest photos first"]],
   basement:"Finished basement + separate entrance", lgFair:"Fair price", lgBand:"Likely selling range", lgBelow:"Asking below fair price", lgAbove:"Asking above fair price",
   count:(a,b)=>`${a} of ${b} houses`, colHouse:"House", colRuler:"Asking vs fair price", colPrice:"Asking / fair", colCut:"Cut chance", colVerdict:"Verdict",
   below:p=>`${p}% below fair`, above:p=>`${p}% above fair`, comps:"Check nearby sales", belowChk:p=>`${p}% below · check sales`, likely:p=>`Likely to cut · ${p}%`, fairEq:"At fair price",
-  isNew:"New", fair:"fair", hsShort:"HouseSigma", bed:"bed", bath:"bath", cut:"cut chance", more:n=>`Show ${n} more`,
+  isNew:"New", fair:"fair", hsShort:"HouseSigma", bed:"bed", bath:"bath", cut:"cut chance", photos:"Your photo pick", more:n=>`Show ${n} more`,
   emptyT:"No houses match", emptyP:"Try a wider price range, another city, or clear the search.", errT:"Couldn't load the houses", errP:"Reload the page to try again.",
   howTitle:"How to read this", h1t:"Fair price", h1p:"Our own estimate of what the house would sell for today, from what similar nearby houses actually sold for, adjusted for size, lot, age and when they sold. If the house was listed before at a price that didn't sell, that pulls it down. It does not use HouseSigma's estimate, which is shown separately. It is off by about 9% on average. The blue band is where 8 in 10 similar houses sold: narrow when nearby sales agree, wide when they don't.",
   h2t:"The verdict strip", h2p:"Click an address to open the HouseSigma listing; click anywhere else on the row for details. Green means asking below fair price. Yellow means look closer: either our price and HouseSigma's disagree by more than 15%, or the seller is likely to cut. Grey means asking above fair price.",
@@ -234,11 +235,11 @@ const T = {
   head:(n,t)=>`${t} 間房屋之中，<em>${n} 間</em>叫價低於合理價。`,
   asof:(k,d)=>`其中 <b>${k} 間</b>低於超過 10%，約為我們的一般誤差。叫價資料截至 ${d}，部分房屋可能已售出。`, all:"全部", search:"搜尋地址或社區",
   prices:[["800000-1500000","80萬至150萬"],["0-99999999","任何價錢"],["0-1000000","100萬以下"],["1000000-1250000","100萬至125萬"],["1250000-1500000","125萬至150萬"]],
-  sorts:[["value","最抵優先"],["cut","最可能減價"],["low","叫價最低"],["dom","放盤最久"],["go","最快到 Union"]],
+  sorts:[["value","最抵優先"],["cut","最可能減價"],["low","叫價最低"],["dom","放盤最久"],["go","最快到 Union"],["photo","相片最靚優先"]],
   basement:"已裝修地庫連獨立入口", lgFair:"合理價", lgBand:"可能成交範圍", lgBelow:"叫價低於合理價", lgAbove:"叫價高於合理價",
   count:(a,b)=>`${b} 間中的 ${a} 間`, colHouse:"房屋", colRuler:"叫價對比合理價", colPrice:"叫價 / 合理價", colCut:"減價機會", colVerdict:"評估",
   below:p=>`低於合理價 ${p}%`, above:p=>`高於合理價 ${p}%`, comps:"請核對附近成交", belowChk:p=>`低於 ${p}% · 請核對`, likely:p=>`很可能減價 · ${p}%`, fairEq:"接近合理價",
-  isNew:"新盤", fair:"合理價", hsShort:"HouseSigma", bed:"房", bath:"浴室", cut:"減價機會", more:n=>`顯示多 ${n} 間`,
+  isNew:"新盤", fair:"合理價", hsShort:"HouseSigma", bed:"房", bath:"浴室", cut:"減價機會", photos:"你揀相評分", more:n=>`顯示多 ${n} 間`,
   emptyT:"沒有符合的房屋", emptyP:"試試放寬價錢範圍、選擇其他城市，或清除搜尋。", errT:"未能載入房屋資料", errP:"請重新載入頁面。",
   howTitle:"如何閱讀", h1t:"合理價", h1p:"我們自己估計這間屋今天的成交價，根據附近類似房屋的實際成交價，並按面積、地段、屋齡和成交時間調整。如果這間屋以前以某個價錢放盤但賣不出，合理價會因此調低。不使用 HouseSigma 估價（另外顯示）。平均誤差約 9%。藍色範圍是十間類似房屋中八間的成交範圍：附近成交價接近時較窄，差異大時較闊。",
   h2t:"評估標籤", h2p:"按地址開啟 HouseSigma 盤源；按該行其他位置查看詳情。綠色代表叫價低於合理價。黃色代表要再留意：我們的估價和 HouseSigma 相差超過 15%，或者賣家很可能減價。灰色代表叫價高於合理價。",
@@ -306,14 +307,14 @@ function render() {
   const pool = base(); renderTabs(pool);
   const q = $("q").value.trim().toLowerCase();
   rows = pool.filter(h => (!city || h.m === city) && (!q || (h.a + " " + (h.c || "") + " " + h.m + " " + (CITY[h.m] || "")).toLowerCase().includes(q)));
-  const key = { value: h => h.ask / h.fv, cut: h => -(h.cut ?? 0), low: h => h.ask, dom: h => -(h.dom ?? 0), go: h => h.go ? h.go.d + h.go.r : 999 }[$("sort").value];
+  const key = { value: h => h.ask / h.fv, cut: h => -(h.cut ?? 0), low: h => h.ask, dom: h => -(h.dom ?? 0), go: h => h.go ? h.go.d + h.go.r : 999, photo: h => -(h.ph ?? 0) }[$("sort").value];
   rows.sort((a, b) => key(a) - key(b));
   $("count").textContent = t().count(rows.length, ALL.length);
   if (!rows.length) { $("list").innerHTML = `<li class="empty"><b>${esc(t().emptyT)}</b>${esc(t().emptyP)}</li>`; $("more").hidden = true; return; }
   $("list").innerHTML = rows.slice(0, shown).map(h => {
     const r = h.ask / h.fv, [cls, txt] = verdict(h);
     return `<li class="row" tabindex="0" data-id="${esc(h.id)}"${cur === h.id ? ' aria-current="true"' : ""}>
-     <div>${h.url ? `<a class="addr" href="${esc(h.url)}" target="_blank" rel="noopener" title="${esc(t().open)}">${esc(title(h.a))}<svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>` : `<div class="addr">${esc(title(h.a))}</div>`}${h.fs && h.fs >= NEWSINCE ? `<span class="new">${esc(t().isNew)}</span>` : ""}<div class="meta">${esc(cityName(h.m))}${h.c ? " · " + esc(h.c) : ""} · ${esc(h.beds ?? "?")}&nbsp;${esc(t().bed)} · ${esc(h.baths ?? "?")}&nbsp;${esc(t().bath)}</div>${h.go ? `<div class="go"><svg class="i"><use href="#i-train"/></svg><span>${t().goRow(esc(t().stn(h.go.s, h.go.k)), h.go.d, h.go.r)}</span></div>` : ""}</div>
+     <div>${h.url ? `<a class="addr" href="${esc(h.url)}" target="_blank" rel="noopener" title="${esc(t().open)}">${esc(title(h.a))}<svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>` : `<div class="addr">${esc(title(h.a))}</div>`}${h.fs && h.fs >= NEWSINCE ? `<span class="new">${esc(t().isNew)}</span>` : ""}<div class="meta">${esc(cityName(h.m))}${h.c ? " · " + esc(h.c) : ""} · ${esc(h.beds ?? "?")}&nbsp;${esc(t().bed)} · ${esc(h.baths ?? "?")}&nbsp;${esc(t().bath)}${h.ph ? ` · <span class="stars" title="${esc(t().photos)}">${"★".repeat(h.ph)}${"☆".repeat(5 - h.ph)}</span>` : ""}</div>${h.go ? `<div class="go"><svg class="i"><use href="#i-train"/></svg><span>${t().goRow(esc(t().stn(h.go.s, h.go.k)), h.go.d, h.go.r)}</span></div>` : ""}</div>
      <div class="ruler" role="img" aria-label="${esc(t().asking)} ${esc(money(h.ask))}, ${esc(t().fairP)} ${esc(money(h.fv))}"><span class="band" style="left:${pos(h.lo / h.fv)}%;width:${pos(h.hi / h.fv) - pos(h.lo / h.fv)}%"></span><span class="fair"></span><span class="ask ${r < 1 ? "below" : "above"}" style="left:${pos(r)}%"></span></div>
      <div class="num"><b>${esc(short(h.ask))}</b><span>${esc(t().fair)} ${esc(short(h.fv))}</span>${h.est ? `<span class="hs">${esc(t().hsShort)} ${esc(short(h.est))}</span>` : ""}</div>
      <div class="num c-cut"><b>${Math.round((h.cut ?? 0) * 100)}%</b><span>${esc(t().cut)}</span></div>
@@ -353,7 +354,7 @@ function openHouse(id, focus) {
      ${h.est ? "" : `<p class="facts" style="margin:8px 0 0">${esc(L.noHs)}</p>`}</div>
     ${disagree(h) ? `<p class="note" style="margin:0">${esc(L.disagree(Math.round(Math.abs(h.fv / h.est - 1) * 100), h.fv > h.est ? L.aboveW : L.belowW))}</p>` : ""}
     ${h.go ? `<div><h3 class="sec">${esc(L.goTitle)}</h3><div class="trip"><div><b>${h.go.d} ${esc(L.min)}</b><span>${esc(L.goDrive(L.stn(h.go.s, h.go.k)))}</span></div><div><b>${h.go.r} ${esc(L.min)}</b><span>${esc(L.goRide)}</span></div><div><b>${h.go.d + h.go.r + 5} ${esc(L.min)}</b><span>${esc(L.goTotal)}</span></div></div><p class="facts" style="margin:8px 0 0;font-size:14px">${esc(h.go.g ? L.goGoogle : L.goEst)}</p></div>` : ""}
-    <p class="facts" style="margin:0"><b>${esc(h.beds ?? "?")}</b> ${esc(L.bed)} · <b>${esc(h.baths ?? "?")}</b> ${esc(L.bath)} · <b>${esc(h.sq || "–")}</b> ${esc(L.sqft)}${h.lot ? ` · ${esc(L.lot)} <b>${esc(h.lot)}</b>` : ""}${h.dom != null ? ` · <b>${esc(h.dom)}</b> ${esc(L.dom)}` : ""}${h.ok ? "" : ` · ${esc(L.noBase)}`}</p>
+    <p class="facts" style="margin:0"><b>${esc(h.beds ?? "?")}</b> ${esc(L.bed)} · <b>${esc(h.baths ?? "?")}</b> ${esc(L.bath)} · <b>${esc(h.sq || "–")}</b> ${esc(L.sqft)}${h.lot ? ` · ${esc(L.lot)} <b>${esc(h.lot)}</b>` : ""}${h.dom != null ? ` · <b>${esc(h.dom)}</b> ${esc(L.dom)}` : ""}${h.ph ? ` · ${esc(L.photos)} <span class="stars">${"★".repeat(h.ph)}${"☆".repeat(5 - h.ph)}</span>` : ""}${h.ok ? "" : ` · ${esc(L.noBase)}`}</p>
     <div><h3 class="sec">${esc(L.nearby)}</h3>${comps ? `<div style="overflow-x:auto"><table class="comps"><thead><tr><th>${esc(L.cAddr)}</th><th class="n">${esc(L.cAway)}</th><th class="n">${esc(L.cSold)}</th><th class="n">${esc(L.cBeds)}</th><th class="n">${esc(L.cPrice)}</th></tr></thead><tbody>${comps}</tbody></table></div>` : `<p class="facts">${esc(L.noComps)}</p>`}</div>
     <div class="share"><button type="button" id="copy"><svg class="i"><use href="#i-copy"/></svg>${esc(L.copy)}</button><span class="facts" id="copymsg" role="status"></span></div>
     ${h.url ? `<a class="ext" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(L.open)}<svg class="i"><use href="#i-ext"/></svg></a>` : ""}
